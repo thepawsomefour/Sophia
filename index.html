@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚨 Geheime Mission – Nur für Heldinnen 🚨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #fdeef4;
+      font-family: 'DM Sans', sans-serif;
+      color: #3a2530;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* BACKGROUND */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.48;
+    }
+    .b1 { width: 540px; height: 540px; background: #f9b8cc; top: -150px; left: -170px; animation: drift 15s ease-in-out infinite alternate; }
+    .b2 { width: 380px; height: 380px; background: #fdddb8; top: 40%; right: -120px; animation: drift 12s ease-in-out infinite alternate-reverse; }
+    .b3 { width: 340px; height: 340px; background: #f5c8d8; bottom: -80px; left: 20%; animation: drift 18s ease-in-out infinite alternate; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(28px, 20px) scale(1.07); }
+    }
+
+    .sp {
+      position: fixed;
+      pointer-events: none;
+      font-size: 17px;
+      opacity: 0;
+      z-index: 0;
+      animation: spFloat 5s ease-in-out infinite;
+    }
+    @keyframes spFloat {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+      25%  { opacity: 0.5; }
+      75%  { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(-70px) rotate(25deg); }
+    }
+
+    /* WRAPPER */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 36px 22px 64px;
+    }
+
+    /* FADE ANIMATION */
+    .fade {
+      opacity: 0;
+      animation: fadeUp 0.75s forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ALERT PILL */
+    .alert-pill {
+      background: #e0738c;
+      color: #fff;
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 16px;
+      border-radius: 40px;
+      margin-bottom: 26px;
+      animation-delay: 0.1s;
+    }
+
+    /* NOTIFICATION CARD */
+    .notif {
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      box-shadow: 0 6px 36px rgba(220,100,130,0.14);
+      margin-bottom: 32px;
+      animation-delay: 0.3s;
+    }
+    .notif-ico { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+    .notif-inner { flex: 1; }
+    .notif-meta { font-size: 10px; color: #b08090; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .notif-msg { font-size: 13.5px; line-height: 1.55; color: #3a2530; }
+    .notif-msg strong { color: #d9607a; }
+    .notif-time { font-size: 10px; color: #b08090; flex-shrink: 0; white-space: nowrap; }
+
+    /* CROWN */
+    .crown-wrap {
+      text-align: center;
+      margin-bottom: 26px;
+      animation-delay: 0.55s;
+    }
+    .crown-emoji {
+      font-size: 82px;
+      display: inline-block;
+      filter: drop-shadow(0 6px 22px rgba(210,160,90,0.55));
+      animation: crownPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes crownPulse {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50%       { transform: rotate(5deg) scale(1.07); }
+    }
+    .crown-sub {
+      display: block;
+      margin-top: 10px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b08090;
+      font-weight: 500;
+    }
+
+    /* HEADLINE */
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      line-height: 1.1;
+      text-align: center;
+      color: #3a2530;
+      margin-bottom: 6px;
+      animation-delay: 0.7s;
+    }
+    .headline em { font-style: italic; color: #d9607a; }
+
+    .sub {
+      font-size: 11px;
+      text-align: center;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b08090;
+      font-weight: 500;
+      margin-bottom: 32px;
+      animation-delay: 0.82s;
+    }
+
+    /* DIVIDER */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      animation-delay: 0.9s;
+    }
+    .div-line { flex: 1; height: 1px; background: #f0b8c8; }
+
+    /* STORY CARD */
+    .card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: 0 10px 48px rgba(220,100,130,0.1);
+      margin-bottom: 22px;
+      animation-delay: 1.05s;
+    }
+    .salutation {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #d9607a;
+      margin-bottom: 20px;
+    }
+    .story-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #4a3038;
+    }
+    .story-text p { margin-bottom: 15px; }
+    .story-text p:last-child { margin-bottom: 0; }
+    .hl {
+      background: #fde8c8;
+      color: #7a5020;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* TIME BOX */
+    .time-box {
+      background: linear-gradient(135deg, #e0738c, #c45070);
+      border-radius: 22px;
+      padding: 26px 24px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 22px;
+      animation-delay: 1.3s;
+    }
+    .time-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.82;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .time-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .time-caption {
+      font-size: 13px;
+      opacity: 0.88;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* CHALLENGE PILLS */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 26px;
+      animation-delay: 1.5s;
+    }
+    .pill {
+      background: #fff;
+      border: 1.5px solid #f0b8c8;
+      border-radius: 40px;
+      padding: 10px 17px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #3a2530;
+      box-shadow: 0 3px 12px rgba(220,100,130,0.09);
+    }
+
+    /* SECRET QUOTE */
+    .secret {
+      background: #fff8f4;
+      border: 1.5px dashed #e0a0b4;
+      border-radius: 20px;
+      padding: 26px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      animation-delay: 1.7s;
+    }
+    .secret-label {
+      font-size: 9.5px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #b08090;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .secret-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #d9607a;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      animation-delay: 1.9s;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #e0738c, #c45070);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 17px 40px;
+      border-radius: 50px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 8px 30px rgba(220,100,130,0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      user-select: none;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(220,100,130,0.48);
+    }
+    .cta-note {
+      margin-top: 13px;
+      font-size: 12.5px;
+      color: #b08090;
+      line-height: 1.55;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 11px;
+      color: #c090a0;
+      letter-spacing: 0.8px;
+      animation-delay: 2.1s;
+    }
+    .footer .fhearts { font-size: 18px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <span class="sp" style="left:6%;top:18%;animation-delay:0s;">✨</span>
+  <span class="sp" style="left:90%;top:12%;animation-delay:1.4s;">⭐</span>
+  <span class="sp" style="left:78%;top:52%;animation-delay:2.8s;">✨</span>
+  <span class="sp" style="left:4%;top:68%;animation-delay:0.9s;">💫</span>
+  <span class="sp" style="left:88%;top:78%;animation-delay:3.2s;">✨</span>
+  <span class="sp" style="left:50%;top:90%;animation-delay:1.8s;">🌸</span>
+
+  <div class="wrap">
+
+    <!-- Alert pill -->
+    <div class="fade alert-pill">🚨 &nbsp;Geheime Nachricht · Nur für dich&nbsp; 🚨</div>
+
+    <!-- Notification mockup -->
+    <div class="fade notif">
+      <div class="notif-ico">👑</div>
+      <div class="notif-inner">
+        <div class="notif-meta">GEHEIME MISSION · Heute</div>
+        <div class="notif-msg"><strong>ALARM.</strong> Sophias Geburtstagskrone wurde gestohlen. Wir brauchen dich – jetzt.</div>
+      </div>
+      <div class="notif-time">gerade eben</div>
+    </div>
+
+    <!-- Crown -->
+    <div class="fade crown-wrap">
+      <span class="crown-emoji">👑</span>
+      <span class="crown-sub">Die legendäre Geburtstagskrone</span>
+    </div>
+
+    <!-- Headline -->
+    <div class="fade headline" style="animation-delay:0.7s;">Sie ist <em>verschwunden.</em></div>
+    <div class="fade sub" style="animation-delay:0.82s;">Mission: Die verlorene Krone</div>
+
+    <!-- Divider -->
+    <div class="fade divider" style="animation-delay:0.9s;">
+      <div class="div-line"></div>
+      <span>🌸</span>
+      <div class="div-line"></div>
+    </div>
+
+    <!-- Story -->
+    <div class="fade card">
+      <div class="salutation">Hey du,</div>
+      <div class="story-text">
+        <p>du hast diese Nachricht bekommen – und das ist kein Zufall. ✨</p>
+        <p>
+          Heute Morgen ist etwas Unglaubliches passiert:
+          die <span class="hl">👑 legendäre Geburtstagskrone</span> von Sophia
+          wurde in der Nacht gestohlen. Spurlos verschwunden.
+        </p>
+        <p>
+          Ohne sie kann heute keine richtige Geburtstagsfeier stattfinden.
+          Das geht gar nicht. 🥹
+        </p>
+        <p>
+          Zum Glück wurde eine <strong>🗺️ geheime Schatzkarte</strong> gefunden.
+          Doch der Weg zur Krone ist nicht leicht –
+          mehrere <strong>Challenges</strong> warten auf euch.
+          Stärke, Köpfchen und Teamgeist werden gefragt sein. 💥
+        </p>
+        <p>
+          Dafür brauchen wir keine Cheerleader-Crew.
+          Wir brauchen <strong>echte Heldinnen.</strong> 💪🌸
+        </p>
+        <p>Seid ihr bereit?</p>
+      </div>
+    </div>
+
+    <!-- Time box -->
+    <div class="fade time-box">
+      <div class="time-label">Die Mission startet um</div>
+      <div class="time-num">13:00</div>
+      <div class="time-caption">Seid pünktlich – die Krone wartet nicht. 👑</div>
+    </div>
+
+    <!-- Pills -->
+    <div class="fade pills">
+      <div class="pill">💪 Stärke-Challenge</div>
+      <div class="pill">🧠 Rätsel & Clues</div>
+      <div class="pill">🤝 Teamgeist</div>
+      <div class="pill">🗺️ Schatzkarte</div>
+      <div class="pill">🎉 Geheime Party</div>
+    </div>
+
+    <!-- Secret quote -->
+    <div class="fade secret">
+      <div class="secret-label">🔒 Geheime Botschaft</div>
+      <div class="secret-quote">
+        „Nur die mutigsten Heldinnen<br>
+        finden, was verloren scheint –<br>
+        und retten, was zählt."
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="fade cta">
+      <div class="cta-btn">💌 Wir sehen uns um 13 Uhr ✨</div>
+      <div class="cta-note">Mach dich bereit – heute wird es legendär. 🌸👑</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="fade footer">
+      <div class="fhearts">🌸 💗 🌸</div>
+      Für Sophias 12. Geburtstag · Top Secret · Nur für Heldinnen
+    </div>
+
+  </div>
+
+</body>
+</html>
